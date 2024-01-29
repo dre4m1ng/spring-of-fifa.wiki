@@ -25,7 +25,7 @@
 그리고 이렇게 얻은 데이터를 사용자에게 제공하는 방법은  
 1.op.gg나 롤체지지, tactics.tools 같은 통계 제공 사이트 같이 사용자에게 최대한 많은 정보 제공.
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/6a35f00f-14a3-4f91-8b71-1a18178dde5f)
-(예시 : tactics.tools)
+(예시 : tactics.tools)  
 2.'현재' 사용자의 데이터를 분석하고 데이터를 제공.
 (현재 전술이나, 선수 구성을 했을 시 승률 분석이나, 전술 변경을 추천합니다.)
 
@@ -73,13 +73,9 @@ match Data
 
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/1d0e507f-2f5a-4c2f-bdc7-4ec7bbdcdfc3)
 
-
-
 사실 명칭이 애매한데, 서버엔 match_info_1 이렇게 올라와있고, api 홈페이지엔 matchdetail이라고 되어 있지만, 이 데이터 안에 matchdetail이라는 컬럼으로 또 존재해서 이름 붙이기 애매하네요. 그냥 raw 데이터라고 생각해주시면 되겠습니다.
 
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/2888e902-4496-46aa-94dc-e017d821d35c)
-
-
 
 - matchid는 경기에 대한 고유 식별자인데, 경기는 두 명이 같이 하기 때문에 동일한 matchid는 2개가 존재합니다.
 - matchDate는 경기를 한 시간
