@@ -110,10 +110,19 @@ matchinfo EDA
 - 승리와 직접적인 데이터 제외하고 XGB로 승률 예측하게 함(73%), Feature Importances에서 높은 건, 패널티 안에서 슈팅한 횟수. 등등. 이후 다른 더 많은 데이터들을 통합해서 다시 예측해볼 예정.
 
 ### shootDetail
+
+
+
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/a3e467ce-ade1-42a6-aa3d-d09d0e381452)
 경기 중 발생한 슈팅 관련 데이터 입니다.
 type은 슈팅의 종류
+
+
+
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/d78cbe7b-3ca9-42d3-a500-b3a60fc4134f)
+
+
+
 
 result는 득점 여부입니다. 유효 슈팅(1), 벗어난 슈팅(2), 골(3)
 그 외 각 컬럼은 무엇을 의미하는 지는 아실 수 있을 것 같네요.
