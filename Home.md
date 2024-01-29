@@ -71,12 +71,15 @@ d.팀&개인 전술 데이터
 
 match Data
 일단 저희 서버에 json 형식으로 4598경기 분량이 올라와있습니다.
+
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/1d0e507f-2f5a-4c2f-bdc7-4ec7bbdcdfc3)
+
 
 
 사실 명칭이 애매한데, 서버엔 match_info_1 이렇게 올라와있고, api 홈페이지엔 matchdetail이라고 되어 있지만, 이 데이터 안에 matchdetail이라는 컬럼으로 또 존재해서 이름 붙이기 애매하네요. 그냥 raw 데이터라고 생각해주시면 되겠습니다.
 
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/2888e902-4496-46aa-94dc-e017d821d35c)
+
 
 
 - matchid는 경기에 대한 고유 식별자인데, 경기는 두 명이 같이 하기 때문에 동일한 matchid는 2개가 존재합니다.
