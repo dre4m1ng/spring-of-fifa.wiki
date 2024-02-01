@@ -69,7 +69,7 @@ d.팀&개인 전술 데이터
 
 아래에서 데이터의 종류별로 설명을 하겠습니다.
 
-## 유저들의 경기 데이터(matchInfo)
+## 경기 데이터(matchInfo)
 
 자세한 정보는 넥슨 API 제공 홈페이지에서 확인하실 수 있습니다.(https://openapi.nexon.com/game/fconline/?id=15)
 
@@ -165,7 +165,6 @@ train data에서 이정도 성능이면 test 데이터는 망했습니다.
 ### shootDetail
 
 
-
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/a3e467ce-ade1-42a6-aa3d-d09d0e381452)
 경기 중 발생한 슈팅 관련 데이터 입니다.
 type은 슈팅의 종류
@@ -209,10 +208,6 @@ spId는 시즌과 선수명의 결합이라 spid.json 파일과 season_data파�
 단순 승률이 높았던 선수를 내림 차순 정렬할 수 있습니다.
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/bf23e09a-d81e-411e-aa2e-5f8f7f7c22bb)
 
-
-### 추가 EDA 예정
-1.각 포지션 별 각종 지표 최신화
-2.  
 
 
 
