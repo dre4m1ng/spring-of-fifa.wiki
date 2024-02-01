@@ -114,7 +114,7 @@ defence : 수비 관련 기본 지표
 player : 경기에 나온 모든 선수에 대한 개인별 지표입니다. 슛 관련 세부 지표와 마찬가지로 여러개의 딕셔너리로 구성되어 있습니다.  
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/62caefec-49e6-4aa2-bafc-4b45cc346b7f)
 
-### matchinfo EDA (shootDetail, player 제외)  
+### matchinfo EDA  
 (shootDetail과 player는 데이터가 너무 많아서 따로 다루겠습니다.)  
 
 결측치 : 간혹 튕기거나, 바로 나가는 경우와 같이 경기가 성립하지 않은 경우가 있곤 합니다. 그런 결측치는 제외했습니다.(제외하면 157090경기)  
