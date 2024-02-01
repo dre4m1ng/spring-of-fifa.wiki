@@ -92,47 +92,47 @@ match Data
 ### matchinfo
 현재로썬 데이터를 matchinfo / shootdetail / palyer라는 큰 틀에서 따로 다룰 예정입니다. 각각 어떤 데이터인지는 아래에서 설명하겠습니다.  
 
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/bdfa25f7-503f-4079-b5bb-3eb429bb3969)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/bdfa25f7-503f-4079-b5bb-3eb429bb3969)  
 8개의 컬럼이 있는데, 또 딕셔너리 형태로 세부정보를 가지고 있습니다.
 ouid : 유저 고유 ID
 nickname : 닉네임
 matchDetail : 경기 자체에 대한 기본 정보입니다. 승패나 반칙이나 점유율 등이 기록되어 있습니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/8479e3f9-4b74-4141-b4b4-1af1e3aa2ee6)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/8479e3f9-4b74-4141-b4b4-1af1e3aa2ee6)  
 
 shoot : 슈팅 관련된 기본 지표  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/4843b700-f06f-4085-8fd3-3ffcb6ee3ebe)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/4843b700-f06f-4085-8fd3-3ffcb6ee3ebe)  
 
 shootDetail : 경기에서 나온 슈팅 각각에 대한 세부 지표입니다. 어떤 선수가 어떤 종류의 슈팅을, 어느 위치에서 했는지 알 수 있습니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/b9e2ae55-0ae2-4384-809d-67214560a109)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/b9e2ae55-0ae2-4384-809d-67214560a109)  
 
 pass : 패스 관련된 기본 지표  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/1e9b4647-5021-48b7-8094-699b2e09e413)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/1e9b4647-5021-48b7-8094-699b2e09e413)  
 
 defence : 수비 관련 기본 지표  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/0d2aaeed-0297-4997-ae76-f9ed9ce8cdf1)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/0d2aaeed-0297-4997-ae76-f9ed9ce8cdf1)  
 
 player : 경기에 나온 모든 선수에 대한 개인별 지표입니다. 슛 관련 세부 지표와 마찬가지로 여러개의 딕셔너리로 구성되어 있습니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/62caefec-49e6-4aa2-bafc-4b45cc346b7f)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/62caefec-49e6-4aa2-bafc-4b45cc346b7f)  
 
 ### matchinfo EDA  
 (shootDetail과 player는 데이터가 너무 많아서 따로 다루겠습니다.)  
 
 결측치 : 간혹 튕기거나, 바로 나가는 경우와 같이 경기가 성립하지 않은 경우가 있곤 합니다. 그런 결측치는 제외했습니다.(제외하면 157090경기)  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/6a9a4848-5782-47a0-a313-a80cafa9aea4)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/6a9a4848-5782-47a0-a313-a80cafa9aea4)  
 
 matchEndType(경기종료타입) : 경기 중에 나가거나 비정상적인 경기가 있곤 합니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/9cbaf840-04d5-47d3-b76d-199e3388cdd3)
-비율이 꽤 되기 때문에 유지할 지, 제외할 지 논의가 필요합니다.
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/9cbaf840-04d5-47d3-b76d-199e3388cdd3)  
+비율이 꽤 되기 때문에 유지할 지, 제외할 지 논의가 필요합니다.  
 
 아, 사실 먼저 해야 하는건데, 중복데이터가 있습니다. 중복 없애면 절반이 사라지는 걸 봐선 불러올 때 뭔가 중복해서 가져왔나봅니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/f19d5411-69df-4c12-ba9a-0bb1a041ccf2)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/f19d5411-69df-4c12-ba9a-0bb1a041ccf2)  
 
 controller(패드냐 키보드냐)  
 이전에 최상위 랭커 소규모 데이터(806경기)로 EDA 했을 때는, 패드(699)가 키보드(107)보다 훨씬 많기도 했고, 패드 사용자의 승률(53%)이 키보드 사용자의 승률(18%)보다 높았습니다.  
-8만개 데이터로 다시 확인해봤는데요.(즉, 더 낮은 랭킹까지 종합한 결과)
+8만개 데이터로 다시 확인해봤는데요.(즉, 더 낮은 랭킹까지 종합한 결과)  
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/3ad9b2cc-9e2f-480a-982e-929a652916e7)  
 일단 키보드 사용자의 비율이 많이 올라갔습니다. 다만 승률부분은  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/7f1af580-966a-42a1-8a9b-2649dbda3649)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/7f1af580-966a-42a1-8a9b-2649dbda3649)  
 패드 사용자가 미세하게 우위를 점하고 있습니다.  
 물론 통계는 잘 모르지만, 큰 수의 법칙! 뭐 이런 걸 토대로 7% 차이면 유의미한 차이라고도 할 수 있을 것 같습니다만....  
 
