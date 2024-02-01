@@ -139,24 +139,24 @@ controller(패드냐 키보드냐)
 AI모델을 써서 피쳐별 중요도를 판단해봅시다.  
 (로지스틱회귀모델, 디시전트리, 랜덤포레스트, SVC, XGB로 분석을 해봅시다)  
 그런데, matchInfo 데이터에는 승리와 직접적인 컬럼이 많이 있어서 제외하고 분석해야 합니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/df4e30de-f724-467a-85ff-c82dd71ba5c5)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/df4e30de-f724-467a-85ff-c82dd71ba5c5)  
 데이터를 6:2:2(train:valid:test)로 나눈 후에, 기본 AI 모델에 그냥 돌려보면  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/b0f195ff-f1ea-4787-80c5-4f5c845dbb1f)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/b0f195ff-f1ea-4787-80c5-4f5c845dbb1f)  
 대략 65% 정도로 승률 예측을 해내고 있습니다.  
 이 중에서 그냥 왠지 마음이 가는 XGB를 튜닝해서 성능 개선을 시켜봅시다. 옵튜나를 돌립시다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/a579431d-4735-4359-b48b-59c12c1f9538)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/a579431d-4735-4359-b48b-59c12c1f9538)  
 그래도 혹시 모르니 test data로 확인 들어갑니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/6ca90c45-2e55-40b8-bdc4-1241b3caafea)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/6ca90c45-2e55-40b8-bdc4-1241b3caafea)  
 망했읍니다. 즉, 하이퍼파라미터는 이제 큰 의미 없고 피쳐 엔지니어링을 해야 할 것 같습니다만.  
 다르게 보자면 현재 피쳐들이 승패에 명확한 영향을 주는 피쳐는 없다고도 해석이 됩니다.  
 나중에 shootDetail과 player 컬럼을 통합한 EDA 할 예정인데 그때 다시 살펴보겠습니다.  
 
 하지만 아쉬우니 딥러닝도 돌려봅시다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/cac996a8-b533-4070-8b17-ed358dc3ab94)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/cac996a8-b533-4070-8b17-ed358dc3ab94)  
 무난한 층을 쌓고, 드랍아웃도 좀 넣고, AdamW를 써서 학습해봅시다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/b17736e2-983c-4f70-91aa-b38aee5574e1)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/b17736e2-983c-4f70-91aa-b38aee5574e1)  
 train data에서 이정도 성능이면 test 데이터는 망했습니다.  
-![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/906dcad5-7ca6-4430-9cb8-1c36ed0669e2)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/906dcad5-7ca6-4430-9cb8-1c36ed0669e2)  
 나쁜 예감은 틀리질 않습니다.  
 경기 정보만을 활용한 EDA와 승률에 영향을 주는 정보에 대한 EDA는 이 정도 수준이라고 보입니다.  
 이후 진행 될 shootDetail과 player 각각의 분석 이후, 통합해서 분석하는 과정을 거친다면 더 유용한 결과를 얻을 수 있으리라 기대해봅니다.  
