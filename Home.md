@@ -236,7 +236,7 @@ RW를 윙어니까 미드필더로 봐야 할까요. 공격수로 봐야 할까�
 볼 소유권  
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/897a4210-e7d8-41ab-88fb-fa064eb6fc67)
 
-###수비수(CB)
+### 수비수(CB)  
 수비수는 좀 적긴 하죠. 다만 윙백,사이드백은 전술에 따라 사용법이 달라서 지표를 다르게 제공할 필요가 있겠습니다.  
 SW, RWB, RB, LB, LWB, RCB, CB, LCB.  
 그런데 CB의 경우 RCB나 LCB가 있을 때만 활성화 되고, 2명의 CB는 안 됩니다(2명의 CB를 놓으려고 하면 SW로 변경됩디다)  
@@ -255,11 +255,10 @@ SW, RWB, RB, LB, LWB, RCB, CB, LCB.
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/436a299a-0efd-4c05-bf8e-2416f2fbe055)
 
 
-###
-
-
-
-
+### 골키퍼(GK)  
+아직 쓸만한 지표를 못 찾았습니다.
 
 ## 경기 데이터
+
 ## 슈팅 데이터
+
