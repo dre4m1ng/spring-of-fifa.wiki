@@ -272,12 +272,12 @@ finesse 슛은 흔히 ZD라고 불리는, 감아차기 슛입니다.
 
 그래서 슈팅별로 시각화를 했습니다.  
 
-### 슈팅 종류별 시각화  
+### 슈팅 종류별 시각화(EDA)  
 일반적인 슈팅(골)  
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/3d7f4609-18a5-42fe-9e9e-21a6c2ac1ce1)  
 일반적인 슈팅에서 골은 골대 바로 앞에서 했고요.
 
-감아차기 슈팅(골)
+감아차기 슈팅(골)  
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/57c5b4ef-4dd0-41f1-8972-2e3fa4bb07ca)  
 상대적으로 살짝 먼 거리에서 골이, 일반적인 슈팅보다 우위에 있다고 보여집니다.
 
