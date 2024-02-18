@@ -185,3 +185,81 @@ spId는 시즌과 선수명의 결합이라 spid.json 파일과 season_data파�
 ## 팀&개인 전술 데이터
 
 
+# ★★추출 데이터★★
+
+
+## 선수 경기 데이터  
+컬럼들은  
+spId | className | name | spPosition | spGrade | isWin | shoot | effectiveShoot | assist | goal | dribble | intercept | defending | passTry | passSuccess | dribbleTry | dribbleSuccess | ballPossesionTry | ballPossesionSuccess | aerialTry | aerialSuccess | blockTry | block | tackleTry | tackle | yellowCards | redCards | spRating
+이렇게 있습니다. intercept는 성공률을 확인할 수 없어서 일단 제외했습니다. defending도 마찬가지고요. 그리고 골키퍼 관련 지표도 딱히 없어서 고민이 좀 있네요.  
+
+### 포지션 별 통계 데이터  
+RW를 윙어니까 미드필더로 봐야 할까요. 공격수로 봐야 할까요. 전 잘 모르겠습니다. CF와 ST의 차이는 무엇일까요. 흑흑 이것도 잘 모르겠습니다. 그래서 둘을 같은 포지션으로 놓고 공격수를 내림차순할지, 포지션이 다르니까 다르게 해야 할지 고민은 되네요. 하지만 일단 다르게 하는 게 맞겠죠. 선택은 유저가.  
+그리고, 표본이 적은 선수도 있어서 보통 상위 1%나 5%를 추출하고 내림차순 했습니다.  
+추출해낼 수 있는 지표는 슈팅,유효슈팅,골 관련. 패스 성공률, 드리블 성공률, 볼 소유권, 공중볼, 블록, 태클 입니다.  
+
+### 공격수(ST)
+공격수 포지션은 ST,LS,RS,RF,CF,LF가 있습니다. 공격수에서는 일단 슈팅 관련 지표와, 공중볼 경합 지표를 제공할 수 있습니다.  
+일단 공격수는 슈팅관련 지표랑 공중볼 경합 지표를 뽑을 수 있습니다.
+
+유효슈팅/전체슈팅(유효슈팅률)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/93e542b6-84f1-4103-bbad-d5831c95c1c9)  
+
+골/전체슈팅
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/e3a14647-dcd2-40bc-8fbc-39cecab3cfa8)  
+
+골/유효슈팅
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/30a01cff-c4ee-47e6-be13-310c62393694)  
+
+공중볼 경합 성공률
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/72b43843-0587-4372-8ec2-0c5ea10c1a92)  
+
+### 미드필더(CM)
+미드필더는 많죠. 수미(RDM,LDM,CDM),중미(RCM,LCM,CM), 측면미드필더(RM,LM), 공미(RAM,LAM,CAM), 윙어(RW,LW).
+패스 관련 지표는 패스, 드리블, 공중볼, 수비(블럭, 태클)지표를 출력할 수 있을 것 같습니다.
+
+패스 성공률  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/922122a5-f989-4067-a539-57a9b1abbc66)
+
+드리블 성공률(이건 성공률이 너무 높아서, 드리블 돌파가 아닌 그냥 공 몰고 가는 걸 의미하는 건가 싶기도 합니다)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/1013d7a4-7590-4209-8f4b-521d6a8e5a2b)
+
+공중볼 경합  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/9590934b-6e91-48c3-9804-12f822917f91)
+
+블록  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/03e4c986-3d16-4a09-9aa9-8e4999d0940c)
+
+태클  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/6551557e-36b3-49ab-8ee9-2044cc45047d)
+
+볼 소유권  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/897a4210-e7d8-41ab-88fb-fa064eb6fc67)
+
+###수비수(CB)
+수비수는 좀 적긴 하죠. 다만 윙백,사이드백은 전술에 따라 사용법이 달라서 지표를 다르게 제공할 필요가 있겠습니다.  
+SW, RWB, RB, LB, LWB, RCB, CB, LCB.  
+그런데 CB의 경우 RCB나 LCB가 있을 때만 활성화 되고, 2명의 CB는 안 됩니다(2명의 CB를 놓으려고 하면 SW로 변경됩디다)  
+즉 CB는 3백에서의 가운데 센터백이라고 볼 수 잇을 것 같네요.  
+
+공중볼 경합  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/0f060309-7807-4a86-aa5d-b6dc4222ea67)
+
+블록  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/e41a6dea-5ff7-4ec8-a907-5e2037cba57d)
+
+태클  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/e97e5e10-c4a0-48e3-9eae-1fd4df9f2e96)
+
+볼 소유권  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/436a299a-0efd-4c05-bf8e-2416f2fbe055)
+
+
+###
+
+
+
+
+
+## 경기 데이터
+## 슈팅 데이터
