@@ -1,4 +1,4 @@
-# (24.2.18) 수정중  
+# (24.2.19) 수정중  
 
 # DS의 목표
 게임 정보 분석 및 제공
@@ -258,7 +258,60 @@ SW, RWB, RB, LB, LWB, RCB, CB, LCB.
 ### 골키퍼(GK)  
 아직 쓸만한 지표를 못 찾았습니다.
 
+
+## 슈팅 데이터  
+goalTime | x | y | type | result | spId | spGrade | spLevel | spIdType | assist | assistSpId | assistX | assistY | hitPost | inPenalty  
+이런 값을 가지고 있습니다. 즉 어떤 선수가, 어느 시간에, 어떤 종류의 슛을 쏘았고 결과가 어떤지, 그리고 어시스트는 누구인지 알 수 있습니다.  
+
+### 슈팅 종류별 지표  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/8326ba22-b0b7-4423-9725-bdced3aa59ff)  
+finesse 슛은 흔히 ZD라고 불리는, 감아차기 슛입니다.  
+플레어슛은 힐킥 등 잘 구현도 안 되는 슛이라고 합디다.  
+가볍게 살펴 볼 때, 일반적인 슈팅보단 감아차기가 조금이라도 더 낫다고 할 수 있겠죠.  
+라고 하고 싶었으나, 보통 ZD가 좋은 건 아니까요. 그냥 D를 했다면 너무 골이 명확해서 그냥 D를 한 건 아닐까 싶기도 하네요.  
+
+그래서 슈팅별로 시각화를 했습니다.  
+
+### 슈팅 종류별 시각화  
+일반적인 슈팅(골)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/3d7f4609-18a5-42fe-9e9e-21a6c2ac1ce1)  
+일반적인 슈팅에서 골은 골대 바로 앞에서 했고요.
+
+감아차기 슈팅(골)
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/57c5b4ef-4dd0-41f1-8972-2e3fa4bb07ca)  
+상대적으로 살짝 먼 거리에서 골이, 일반적인 슈팅보다 우위에 있다고 보여집니다.
+
+헤딩(골)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/09480dfb-b6d1-48a4-9b65-391b37808f45)  
+당연히 헤딩은 골대 가까운 곳에서 했고요. 굳이 상세히보면 골대 정면보다 포스트 쪽이 더 짙습니다.  
+
+헤딩(유효슛)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/c75de0cc-d4dc-42c2-8373-b025d2440c45)  
+정면에서 쏜 슈팅의 색이 짙습니다. 즉, 정면에서 헤딩을 하면 누군가에게 막힐 확률이 더 높습니다.  
+
+발리슛(골)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/26c9848b-a782-424d-9c77-4a9082dec3c5)  
+무난한 데이터입니다. 골대 가까이에서 잘 쏩시다.  
+
+발리슛(유효슛)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/90b1fb09-9d38-44fe-a6d6-2bc49c20ab76)  
+포스트쪽에서는 발리슛을 좀 자제하도록 합시다.  
+
+발리슛(빗나간 슛)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/75ab54dd-5f05-4b6a-a90c-625c519db5de)  
+이건 신기해서 가져왔는데요. 이유는 알 수 없지만, 아래쪽일수록 빗나간 비율이 높았습니다. 위나 아래나 같아보이는데 말이죠.  
+
+프리킥(골)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/8088ffd4-ebe6-45ba-a3df-76b7be37572e)  
+프리킥은 가운데가 좋나봅니다.  
+
+### 슈팅 종류별 우수한 선수  
+(★수정해야함..........이름으로만 정렬해버림. 클래스이름으로도 정렬했어야 함. 자고 일어나서 수정)
+
+
+
+
 ## 경기 데이터
 
-## 슈팅 데이터
+
 
