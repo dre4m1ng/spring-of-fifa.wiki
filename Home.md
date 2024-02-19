@@ -162,6 +162,32 @@ shootDetail EDA
 xG는 슈팅에서 골에 대한 기댓값을 구하는 거라고 보시면 되는데, 현재 게임 내에선 xG값이 제공이 안 되는 것 같습니다.
 따라서, 유저의 매치 정보가 업데이트 되면 이전 경기에서의 xG 값을 지난 경기 분석 내용으로 제공할 수 있을겁니다.
 
+### 코너킥 분석  
+모든 코너를 불러올 순 없지만, 어시스트 위치 데이터를 통해서 어느정도 코너킥 상황을 분석할 수 있습니다.  
+다만 코너킥 좌표값이 명확한 게 아니라서 약간 범위를 두고 종합해야 합니다.  
+코너킥을 통해서 골이 나왔을 경우가 약 200번 있었는데, 헤딩이 182. 감아차기가 14. 발리슛이 10. 일반 슛이 6회 있었습니다.  
+그래서 헤딩을 먼저 분석해보면  
+위쪽에서 찼을 경우 헤딩 골 위치 분포  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/e08a75af-c326-43b6-9638-882633faf7bc)  
+
+아래쪽에서 찼을 경우 헤딩 골 위치 분포  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/c8380534-7bd7-41f3-98da-022f62192d9b)  
+
+감아차기의 경우, 패널티박스 밖으로 공을 뺀 후 중거리 감아차기로 넣는 경우가 있다고 하더라고요(유튜브에서 봄) 그런 골 케이스라고 보입니다.  
+
+위쪽에서 찼을 경우 감아차기 골 위치 분포  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/bfe9fcc5-b987-425f-a25f-f83f804d6928)
+
+아래쪽에서 찼을 경우 감아차기 골 위치 분포  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/82d4a4c2-729b-4cd1-93db-8f3efb0e97a0)  
+
+위쪽에서 찼을 경우 발리 골 위치 분포  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/ec7754ca-9964-4ec0-912e-2b3296fd25bc)  
+가까운 포스트에서 골을 받은 후 바로 발리를 쏘는 패턴도 존재하는 것 같습니다.
+
+아래쪽에서 찼을 경우 발리 골 위치 분포  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/2ddf24e6-fe83-473b-b448-59b452c82eeb)  
+
 
 ### player
 ![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/19027ea3-7950-4d57-a970-d2bd3be2f0b0)
@@ -306,12 +332,65 @@ finesse 슛은 흔히 ZD라고 불리는, 감아차기 슛입니다.
 프리킥은 가운데가 좋나봅니다.  
 
 ### 슈팅 종류별 우수한 선수  
-(★수정해야함..........이름으로만 정렬해버림. 클래스이름으로도 정렬했어야 함. 자고 일어나서 수정)
+플레어슛이랑 바이시클킥은 표본이 너무 적어서 제외하고 갑니다.  
+다만 표본이 적어서, 특정 유저의 데이터가 많이 반영되어 있을 수 있다고 생각합니다.  
 
+일반슛  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/cee40f84-d997-4552-9aee-fd9819cedbf0)  
+
+감아차기  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/4705720c-72c5-4d01-bc42-29d12b3932d5)  
+
+헤딩  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/caa7e2f6-768f-40f1-b3cb-184f4a75caad)
+
+로빙슛  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/30cfe66f-6caf-4f0c-9c5c-a5f33b9f3160)  
+
+낮은슛  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/aa76b50a-e284-446c-9d97-3c43ae3b2a61)  
+
+발리슛  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/8a3c9bd5-cf3a-4eed-9bff-e0208169b316)  
+
+프리킥  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/91ff92cc-e427-4ff4-9dca-9ac1d6fa7adf)  
+
+패널티킥  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/3d8c9b2e-5c47-4dbf-a71e-76d2bd2d5ca3)  
+
+패널티킥(실패)  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/6021ade4-21cd-45cf-8b61-2a5d89a96a5d)  
+
+무회전슛  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/861dc804-5b6d-4faf-9655-979f5a1b21aa)  
+
+파워슛  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/4ce0f9ca-930f-4455-8f5f-9cf0c57ff3e5)  
+
+### 슈팅 시간 데이터(★분석 필요)  
+단순하게 시간만 기록한 줄 알았더니 뭔가 좀 복잡하게 해놨습니다.  
+값은 0부터 50331850 까지 있습니다. 음?  
+열심히 뜯어본 결과 총 4개 그룹으로 구별 가능합니다.  
+1그룹(0부터 3245) - 64630개  
+2그룹(약 150만부터 160만 사이) - 12228개  
+3그룹(약 300만부터 350만 사이) - 339개  
+4그룹(약 500만 이상) - 315개  
+
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/cd04c01b-a015-424a-96d2-e6227d60b11f)  
+
+3번과 4번 그룹은 왠지 각각 전반추가시간, 후반추가시간이라고 예상해봅니다.  
+하지만 1번 그룹이 전체 경기라고 하면 2번 그룹이 애매해지고, 그렇다고 1번그룹이 전반이고, 2번그룹이 후반이라고 하면 슈팅 개수 차이가 너무 심합니다.  
+아직 잘 모르겠네요. 넥슨 api 사이트에도 설명이 없어서 정 모르겠으면 고객센터 문의를 넣어야겠습니다.  
+어쨌든, 만약 1번이 전체 경기를 의미한다고 하면, 경기 시작 직후에 슈팅이 많이 나오고, 중후반으로 갈수록 덜 나온다고 할 수 있겠습니다.  
+
+골만 시각화해보기도 했는데, 슈팅과 큰 차이는 없었습니다.  
+![image](https://github.com/dre4m1ng/spring-of-fifa/assets/125938272/3d3c3b64-93a8-4f10-8b28-8e1751de0faf)
 
 
 
 ## 경기 데이터
 
+### 헤딩골과 승리 상관관계
 
 
